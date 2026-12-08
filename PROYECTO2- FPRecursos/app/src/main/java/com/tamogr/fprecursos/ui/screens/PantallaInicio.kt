@@ -36,6 +36,8 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import com.tamogr.fprecursos.data.Ciclo
+// Importamos la pantalla que muestra las familias profesionales.
+import com.tamogr.fprecursos.ui.screens.PantallaFamilias
 
 
 @Composable
@@ -141,8 +143,8 @@ fun PantallaInicio() {
             // Comprobamos si el usuario ha seleccionado Módulos.
             if (opcionSeleccionada == "Módulos") {
 
-                // Mostramos un mensaje provisional hasta desarrollar esta sección.
-                Text(text = "Próximamente: consulta de módulos")
+                // Mostramos la pantalla de familias profesionales.
+                PantallaFamilias()
             }
 
                 // Comprobamos si el usuario ha seleccionado Recursos.
@@ -153,8 +155,8 @@ fun PantallaInicio() {
             }
         }
 
-        // Cerramos el contenido del Scaffold.
+
     }
 
-// Cerramos la función PantallaInicio.
+
 }
