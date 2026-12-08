@@ -23,18 +23,28 @@ import androidx.compose.ui.unit.sp
 import com.tamogr.fprecursos.ui.theme.Blanco
 import com.tamogr.fprecursos.ui.theme.TextoPrincipal
 import com.tamogr.fprecursos.ui.theme.TextoSecundario
+// Permite detectar cuando el usuario pulsa sobre la tarjeta.
+import androidx.compose.foundation.clickable
 
+// La tarjeta recibe también una función que se ejecuta al pulsarla.
 @Composable
 fun TarjetaCiclo(
     nivel: String,
     nombre: String,
     icono: ImageVector,
-    colorIcono: Color
+    colorIcono: Color,
+    alSeleccionar: () -> Unit
 ) {
 
     // Creamos la tarjeta blanca con las esquinas redondeadas.
+    // Creamos una tarjeta blanca que responde al pulsarla.
     Surface(
-        modifier = Modifier.fillMaxWidth(),
+        modifier = Modifier
+            .fillMaxWidth()
+            .clickable {
+                // Ejecutamos la función recibida cuando se pulsa la tarjeta.
+                alSeleccionar()
+            },
         color = Blanco,
         shape = RoundedCornerShape(16.dp)
     ) {

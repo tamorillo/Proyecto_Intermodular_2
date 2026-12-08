@@ -1,3 +1,4 @@
+
 package com.tamogr.fprecursos.ui.components
 
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -16,15 +17,27 @@ import androidx.compose.ui.unit.sp
 import com.tamogr.fprecursos.ui.theme.Blanco
 import com.tamogr.fprecursos.ui.theme.TextoSecundario
 
+// El buscador recibe el texto y una función para comunicar los cambios.
 @Composable
-fun BuscadorCiclos() {
+fun BuscadorCiclos(
+    texto: String,
+    alCambiarTexto: (String) -> Unit
+) {
 
-    // Creamos un campo de texto que ocupa todo el ancho disponible.
+    // Creamos el campo de texto que ocupa todo el ancho disponible.
     OutlinedTextField(
-        value = "",
+        value = texto,
 
-        // Por ahora no guardamos el texto introducido.
-        onValueChange = {},
+        // Establecemos un color oscuro para el texto que escribe el usuario.
+        textStyle = androidx.compose.ui.text.TextStyle(
+            color = com.tamogr.fprecursos.ui.theme.TextoPrincipal,
+            fontSize = 14.sp
+        ),
+
+        // Avisamos cuando el usuario escribe o borra texto.
+        onValueChange = { nuevoTexto ->
+            alCambiarTexto(nuevoTexto)
+        },
 
         // Texto que aparece cuando el buscador está vacío.
         placeholder = {

@@ -43,15 +43,12 @@ import androidx.compose.runtime.setValue
 
 
 
-// Composable que representa la barra de navegación inferior.
+/// Recibimos la opción seleccionada y una función para cambiarla.
 @Composable
-fun BarraNavegacionInferior() {
-
-    // Guardamos qué opción de navegación está seleccionada.
-    // Al iniciar la aplicación, la opción seleccionada será Inicio.
-    var opcionSeleccionada by remember {
-        mutableStateOf("Inicio")
-    }
+fun BarraNavegacionInferior(
+    opcionSeleccionada: String,
+    alCambiarOpcion: (String) -> Unit
+) {
 
     // Organizamos las tres opciones horizontalmente.
     Row(
@@ -70,9 +67,9 @@ fun BarraNavegacionInferior() {
             icono = Icons.Default.Home,
             seleccionada = opcionSeleccionada == "Inicio",
                     alPulsar = {
-                // Marcamos Inicio como opción seleccionada.
-                opcionSeleccionada = "Inicio"
-            }
+                        // Avisamos a la pantalla principal de que se ha pulsado Inicio.
+                        alCambiarOpcion("Inicio")
+                    }
         )
 
         // Segunda opción: Módulos.
@@ -81,9 +78,9 @@ fun BarraNavegacionInferior() {
             icono = Icons.Default.School,
             seleccionada = opcionSeleccionada == "Módulos",
                     alPulsar = {
-                // Marcamos Módulos como opción seleccionada.
-                opcionSeleccionada = "Módulos"
-            }
+                        // Avisamos a la pantalla principal de que se ha pulsado Inicio.
+                        alCambiarOpcion("Módulos")
+                    }
         )
 
         // Tercera opción: Recursos.
@@ -92,8 +89,8 @@ fun BarraNavegacionInferior() {
             icono = Icons.Default.Folder,
             seleccionada = opcionSeleccionada == "Recursos",
             alPulsar = {
-                // Marcamos Recursos como opción seleccionada.
-                opcionSeleccionada = "Recursos"
+                // Avisamos a la pantalla principal de que se ha pulsado Inicio.
+                alCambiarOpcion("Recursos")
             }
         )
     }

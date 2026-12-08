@@ -13,7 +13,7 @@ import com.tamogr.fprecursos.ui.theme.TextoPrincipal
 import com.tamogr.fprecursos.ui.theme.TextoSecundario
 
 @Composable
-fun TituloSeccion() {
+fun TituloSeccion(numeroCiclos: Int) {
 
     // Colocamos el título y el contador en una misma fila.
     Row(
@@ -36,7 +36,8 @@ fun TituloSeccion() {
 
         // Mostramos el número de ciclos disponibles.
         Text(
-            text = "4 ciclos",
+            // Mostramos el número actualizado de ciclos.
+            text = "$numeroCiclos ciclos",
             color = TextoSecundario,
             fontSize = 12.sp
         )

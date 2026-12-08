@@ -30,15 +30,60 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Scaffold
 // Importamos nuestra barra de navegación inferior.
 import com.tamogr.fprecursos.ui.components.BarraNavegacionInferior
+// Permite guardar el texto de búsqueda mientras utilizamos la pantalla.
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import com.tamogr.fprecursos.data.Ciclo
+
 
 @Composable
 fun PantallaInicio() {
 
+    // Guardamos el texto que escribe el usuario en el buscador.
+    var textoBusqueda by remember { mutableStateOf("") }
+
+    // Obtenemos los ciclos cuyo nombre o identificador coincide con la búsqueda.
+    val ciclosFiltrados = ciclosDestacados.filter { ciclo ->
+
+        // Comprobamos si el texto aparece en el nombre del ciclo.
+        val coincideNombre = ciclo.nombre.contains(
+            textoBusqueda.trim(),
+            ignoreCase = true
+        )
+
+        // Comprobamos también si aparece en el identificador (dam, smr, daw...).
+        val coincideId = ciclo.id.contains(
+            textoBusqueda.trim(),
+            ignoreCase = true
+        )
+
+        // Mostramos el ciclo si coincide el nombre o su identificador.
+        coincideNombre || coincideId
+    }
+    // Guardamos el ciclo que el usuario haya seleccionado.
+    var cicloSeleccionado by remember { mutableStateOf<Ciclo?>(null) }
+
+    // Guardamos qué sección de la aplicación está seleccionada.
+    var opcionSeleccionada by remember {
+        mutableStateOf("Inicio")
+    }
+
+
+
     // Scaffold permite mantener la barra inferior fija.
     Scaffold(
         bottomBar = {
-            // Mostramos la barra en la parte inferior.
-            BarraNavegacionInferior()
+            // Enviamos a la barra la opción seleccionada actualmente.
+            BarraNavegacionInferior(
+                opcionSeleccionada = opcionSeleccionada,
+
+                // Actualizamos la opción cuando el usuario pulsa otra sección.
+                alCambiarOpcion = { nuevaOpcion ->
+                    opcionSeleccionada = nuevaOpcion
+                }
+            )
         },
         containerColor = FondoGeneral
     ) { paddingInterior ->
@@ -51,25 +96,65 @@ fun PantallaInicio() {
                 .verticalScroll(rememberScrollState())
                 .padding(20.dp)
         ) {
+            // Comprobamos qué sección ha seleccionado el usuario.
+            if (opcionSeleccionada == "Inicio") {
 
-            // Mantenemos los componentes que ya teníamos.
-            CabeceraApp()
+                // Mostramos la cabecera de la aplicación.
+                CabeceraApp()
 
-            Spacer(modifier = Modifier.height(24.dp))
+                // Dejamos espacio entre la cabecera y la bienvenida.
+                Spacer(modifier = Modifier.height(24.dp))
 
-            TarjetaBienvenida()
+                // Mostramos la tarjeta de bienvenida.
+                TarjetaBienvenida()
 
-            Spacer(modifier = Modifier.height(20.dp))
+                // Dejamos espacio antes del buscador.
+                Spacer(modifier = Modifier.height(20.dp))
 
-            BuscadorCiclos()
+                // Conectamos el buscador con el texto y su función de actualización.
+                BuscadorCiclos(
+                    texto = textoBusqueda,
+                    alCambiarTexto = { nuevoTexto ->
+                        // Actualizamos el texto que escribe el usuario.
+                        textoBusqueda = nuevoTexto
+                    }
+                )
 
-            Spacer(modifier = Modifier.height(24.dp))
+                // Dejamos espacio antes del título de la sección.
+                Spacer(modifier = Modifier.height(24.dp))
 
-            TituloSeccion()
+                // Mostramos el número de ciclos que aparecen tras aplicar el filtro.
+                TituloSeccion(numeroCiclos = ciclosFiltrados.size)
 
-            Spacer(modifier = Modifier.height(12.dp))
+                // Dejamos espacio antes de la lista de ciclos.
+                Spacer(modifier = Modifier.height(12.dp))
 
-            ListaCiclosDestacados(ciclos = ciclosDestacados)
+                // Mostramos los ciclos filtrados y recibimos cuál ha seleccionado el usuario.
+                ListaCiclosDestacados(
+                    ciclos = ciclosFiltrados,
+                    alSeleccionarCiclo = { ciclo ->
+                        // Guardamos el ciclo que se ha pulsado.
+                        cicloSeleccionado = ciclo
+                    }
+                )
+            }
+            // Comprobamos si el usuario ha seleccionado Módulos.
+            if (opcionSeleccionada == "Módulos") {
+
+                // Mostramos un mensaje provisional hasta desarrollar esta sección.
+                Text(text = "Próximamente: consulta de módulos")
+            }
+
+                // Comprobamos si el usuario ha seleccionado Recursos.
+            if (opcionSeleccionada == "Recursos") {
+
+                // Mostramos un mensaje provisional hasta desarrollar esta sección.
+                Text(text = "Próximamente: recursos educativos")
+            }
         }
+
+        // Cerramos el contenido del Scaffold.
     }
+
+// Cerramos la función PantallaInicio.
 }
