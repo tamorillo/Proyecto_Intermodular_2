@@ -36,6 +36,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import com.tamogr.fprecursos.data.Ciclo
+import com.tamogr.fprecursos.data.Familia
 // Importamos la pantalla que muestra las familias profesionales.
 import com.tamogr.fprecursos.ui.screens.PantallaFamilias
 
@@ -70,6 +71,15 @@ fun PantallaInicio() {
     // Guardamos qué sección de la aplicación está seleccionada.
     var opcionSeleccionada by remember {
         mutableStateOf("Inicio")
+    }
+    // Guardamos si el usuario está consultando las familias o los ciclos.
+    var mostrandoCiclos by remember {
+        mutableStateOf(false)
+    }
+
+    // Guardamos la familia profesional que ha seleccionado el usuario.
+    var familiaSeleccionada by remember {
+        mutableStateOf<Familia?>(null)
     }
 
 
@@ -140,23 +150,53 @@ fun PantallaInicio() {
                     }
                 )
             }
-            // Comprobamos si el usuario ha seleccionado Módulos.
+            // Comprobamos si el usuario ha seleccionado la sección Módulos.
             if (opcionSeleccionada == "Módulos") {
 
-                // Mostramos la pantalla de familias profesionales.
-                PantallaFamilias()
+                // Si todavía no ha seleccionado una familia, mostramos las familias.
+                if (!mostrandoCiclos) {
+
+                    PantallaFamilias(
+                        // Recibimos la familia que el usuario ha seleccionado.
+                        alSeleccionarFamilia = { familia ->
+                            familiaSeleccionada = familia
+
+                            // Indicamos que ahora queremos mostrar los ciclos.
+                            mostrandoCiclos = true
+                        }
+                    )
+                } else {
+
+                    // Mostramos los ciclos de la familia seleccionada.
+                    PantallaCiclos(
+                        // Enviamos la lista de ciclos que queremos mostrar.
+                        ciclos = ciclosDestacados,
+
+                        // Indicamos qué ciclo está seleccionado.
+                        cicloSeleccionado = cicloSeleccionado,
+
+                        // Indicamos qué debe ocurrir cuando se pulse la flecha.
+                        alVolver = {
+                            // Volvemos a mostrar las familias profesionales.
+                            mostrandoCiclos = false
+
+                            // Dejamos de tener una familia seleccionada.
+                            familiaSeleccionada = null
+                        },
+                        // Guardamos el ciclo que ha seleccionado el usuario.
+                        alSeleccionarCiclo = { ciclo ->
+                            cicloSeleccionado = ciclo
+                        }
+                    )
+                }
             }
 
-                // Comprobamos si el usuario ha seleccionado Recursos.
+            // Comprobamos si el usuario ha seleccionado Recursos.
             if (opcionSeleccionada == "Recursos") {
 
                 // Mostramos un mensaje provisional hasta desarrollar esta sección.
                 Text(text = "Próximamente: recursos educativos")
             }
         }
-
-
     }
-
-
 }
