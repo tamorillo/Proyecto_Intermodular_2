@@ -1,8 +1,10 @@
 package com.tamogr.fprecursos.ui.screens
 
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Text
@@ -45,8 +47,8 @@ import com.tamogr.fprecursos.data.modulosDAM
 import com.tamogr.fprecursos.ui.screens.PantallaModulos
 // Importamos los módulos del ciclo SMR.
 import com.tamogr.fprecursos.data.modulosSMR
-// Importamos los módulos del ciclo de Informática de Oficina.
-import com.tamogr.fprecursos.data.modulosBasicaInformatica
+// Importamos los módulos de Informática y Comunicaciones.
+import com.tamogr.fprecursos.data.modulosBasicaTelecomunicaciones
 // Importamos la lista de módulos del ciclo DAW.
 import com.tamogr.fprecursos.data.modulosDAW
 
@@ -121,137 +123,152 @@ fun PantallaInicio() {
                 .padding(paddingInterior)
                 .padding(20.dp)
         ) {
-            // Comprobamos qué sección ha seleccionado el usuario.
-            if (opcionSeleccionada == "Inicio") {
+            // Reservamos el espacio disponible para mostrar cada pantalla.
+            Box(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .weight(1f)
+            ) {
 
-                // Mostramos la cabecera de la aplicación.
-                CabeceraApp()
 
-                // Dejamos espacio entre la cabecera y la bienvenida.
-                Spacer(modifier = Modifier.height(24.dp))
+                // Comprobamos si el usuario ha seleccionado la sección Inicio.
+                if (opcionSeleccionada == "Inicio") {
 
-                // Mostramos la tarjeta de bienvenida.
-                TarjetaBienvenida()
+                    // Organizamos el contenido de Inicio y permitimos desplazarnos.
+                    Column(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .verticalScroll(rememberScrollState())
+                    ) {
 
-                // Dejamos espacio antes del buscador.
-                Spacer(modifier = Modifier.height(20.dp))
+                        // Mostramos la cabecera de la aplicación.
+                        CabeceraApp()
 
-                // Conectamos el buscador con el texto y su función de actualización.
-                BuscadorCiclos(
-                    texto = textoBusqueda,
-                    alCambiarTexto = { nuevoTexto ->
-                        // Actualizamos el texto que escribe el usuario.
-                        textoBusqueda = nuevoTexto
-                    }
-                )
+                        // Dejamos espacio entre la cabecera y la bienvenida.
+                        Spacer(modifier = Modifier.height(24.dp))
 
-                // Dejamos espacio antes del título de la sección.
-                Spacer(modifier = Modifier.height(24.dp))
+                        // Mostramos la tarjeta de bienvenida.
+                        TarjetaBienvenida()
 
-                // Mostramos el número de ciclos que aparecen tras aplicar el filtro.
-                TituloSeccion(numeroCiclos = ciclosFiltrados.size)
+                        // Dejamos espacio antes del buscador.
+                        Spacer(modifier = Modifier.height(20.dp))
 
-                // Dejamos espacio antes de la lista de ciclos.
-                Spacer(modifier = Modifier.height(12.dp))
+                        // Conectamos el buscador con el texto y su actualización.
+                        BuscadorCiclos(
+                            texto = textoBusqueda,
+                            alCambiarTexto = { nuevoTexto ->
+                                // Actualizamos el texto que escribe el usuario.
+                                textoBusqueda = nuevoTexto
+                            }
+                        )
 
-                // Mostramos los ciclos filtrados y recibimos cuál ha seleccionado el usuario.
-                ListaCiclosDestacados(
-                    ciclos = ciclosFiltrados,
-                    alSeleccionarCiclo = { ciclo ->
-                        // Guardamos el ciclo que se ha pulsado.
-                        cicloSeleccionado = ciclo
-                    }
-                )
-            }
-            // Comprobamos si el usuario ha seleccionado la sección Módulos.
-            if (opcionSeleccionada == "Módulos") {
+                        // Dejamos espacio antes del título de la sección.
+                        Spacer(modifier = Modifier.height(24.dp))
 
-                // PRIMER NIVEL: mostramos los módulos del ciclo seleccionado.
-                if (mostrandoModulos) {
+                        // Mostramos el número de ciclos que aparecen tras aplicar el filtro.
+                        TituloSeccion(numeroCiclos = ciclosFiltrados.size)
 
-                    // Comprobamos que hay un ciclo seleccionado.
-                    cicloSeleccionado?.let { ciclo ->
+                        // Dejamos espacio antes de la lista de ciclos.
+                        Spacer(modifier = Modifier.height(12.dp))
 
-                        // Mostramos la pantalla con los módulos del ciclo.
-                        PantallaModulos(
-                            ciclo = ciclo,
-
-                            // Seleccionamos la lista de módulos según el ciclo elegido.
-                            modulos = when (ciclo.id) {
-
-                                // Si el ciclo seleccionado es DAM, mostramos sus módulos.
-                                "dam" -> modulosDAM
-
-                                // Si el ciclo seleccionado es SMR, mostramos sus módulos.
-                                "smr" -> modulosSMR
-
-                                // Si el ciclo seleccionado es Informática de Oficina, mostramos sus módulos.
-                                "fp_basica_informatica" -> modulosBasicaInformatica
-
-                                // Si el ciclo seleccionado es DAW, mostramos sus módulos.
-                                "daw" -> modulosDAW
-
-                                // Si no tenemos datos del ciclo, mostramos una lista vacía.
-                                else -> emptyList()
-                            },
-
-                            // Al pulsar volver, regresamos a la lista de ciclos.
-                            alVolver = {
-                                mostrandoModulos = false
+                        // Mostramos los ciclos filtrados.
+                        ListaCiclosDestacados(
+                            ciclos = ciclosFiltrados,
+                            alSeleccionarCiclo = { ciclo ->
+                                // Guardamos el ciclo que se ha pulsado.
+                                cicloSeleccionado = ciclo
                             }
                         )
                     }
+                }
 
-                } else if (!mostrandoCiclos) {
+                // Comprobamos si el usuario ha seleccionado la sección Módulos.
+                if (opcionSeleccionada == "Módulos") {
 
-                    // SEGUNDO NIVEL: mostramos las familias profesionales.
-                    PantallaFamilias(
-                        // Recibimos la familia que ha seleccionado el usuario.
-                        alSeleccionarFamilia = { familia ->
-                            familiaSeleccionada = familia
+                    // PRIMER NIVEL: mostramos los módulos del ciclo seleccionado.
+                    if (mostrandoModulos) {
 
-                            // Indicamos que ahora queremos mostrar los ciclos.
-                            mostrandoCiclos = true
+                        // Comprobamos que hay un ciclo seleccionado.
+                        cicloSeleccionado?.let { ciclo ->
+
+                            // Mostramos la pantalla con los módulos del ciclo.
+                            PantallaModulos(
+                                ciclo = ciclo,
+
+                                // Seleccionamos los módulos según el ciclo elegido.
+                                modulos = when (ciclo.id) {
+                                    // Si es DAM, mostramos sus módulos.
+                                    "dam" -> modulosDAM
+
+                                    // Si es SMR, mostramos sus módulos.
+                                    "smr" -> modulosSMR
+
+                                    // Si es Informática de Telecomunicaciones, mostramos sus módulos.
+                                    "fp_basica_telecomunicaciones" -> modulosBasicaTelecomunicaciones
+
+                                    // Si es DAW, mostramos sus módulos.
+                                    "daw" -> modulosDAW
+
+                                    // Si no encontramos el ciclo, mostramos una lista vacía.
+                                    else -> emptyList()
+                                },
+
+                                // Al pulsar volver, regresamos a la lista de ciclos.
+                                alVolver = {
+                                    mostrandoModulos = false
+                                }
+                            )
                         }
-                    )
 
-                } else {
+                    } else if (!mostrandoCiclos) {
 
-                    // TERCER NIVEL: mostramos los ciclos formativos.
-                    PantallaCiclos(
-                        // Enviamos la lista de ciclos que queremos mostrar.
-                        ciclos = ciclosDestacados,
+                        // SEGUNDO NIVEL: mostramos las familias profesionales.
+                        PantallaFamilias(
+                            // Recibimos la familia que ha seleccionado el usuario.
+                            alSeleccionarFamilia = { familia ->
+                                familiaSeleccionada = familia
 
-                        // Indicamos qué ciclo está seleccionado.
-                        cicloSeleccionado = cicloSeleccionado,
+                                // Indicamos que ahora queremos mostrar los ciclos.
+                                mostrandoCiclos = true
+                            },
+                                    // Volvemos a la pantalla de Inicio al pulsar la flecha.
+                                    alVolver = {
+                                opcionSeleccionada = "Inicio"
+                            }
+                        )
 
-                        // Indicamos qué hacer cuando se pulse la flecha.
-                        alVolver = {
-                            // Volvemos a mostrar las familias.
-                            mostrandoCiclos = false
+                    } else {
 
-                            // Limpiamos la familia seleccionada.
-                            familiaSeleccionada = null
-                        },
+                        // TERCER NIVEL: mostramos los ciclos formativos.
+                        PantallaCiclos(
+                            // Enviamos la lista de ciclos que queremos mostrar.
+                            ciclos = ciclosDestacados,
 
-                        // Al seleccionar un ciclo, guardamos cuál ha elegido el usuario.
-                        alSeleccionarCiclo = { ciclo ->
+                            // Indicamos qué ciclo está seleccionado.
+                            cicloSeleccionado = cicloSeleccionado,
+
+                            // Al pulsar volver, regresamos a las familias.
+                            alVolver = {
+                                mostrandoCiclos = false
+                                familiaSeleccionada = null
+                            },
 
                             // Guardamos el ciclo que ha seleccionado el usuario.
-                            cicloSeleccionado = ciclo
-
-                            // Indicamos que queremos mostrar sus módulos.
-                            mostrandoModulos = true
-                        }
-                    )
+                            alSeleccionarCiclo = { ciclo ->
+                                cicloSeleccionado = ciclo
+                                mostrandoModulos = true
+                            }
+                        )
+                    }
                 }
-            }
 
-            // Comprobamos si el usuario ha seleccionado Recursos.
-            if (opcionSeleccionada == "Recursos") {
+                // Comprobamos si el usuario ha seleccionado Recursos.
+                if (opcionSeleccionada == "Recursos") {
 
-                // Mostramos un mensaje provisional hasta desarrollar esta sección.
-                Text(text = "Próximamente: recursos educativos")
+                    // Mostramos un mensaje provisional hasta desarrollar esta sección.
+                    Text(text = "Próximamente: recursos educativos")
+                }
+
             }
         }
     }
