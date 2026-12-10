@@ -40,13 +40,22 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.ArrowForward
 // Permite mostrar iconos en la pantalla.
 import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import com.tamogr.fprecursos.ui.theme.VerdePetroleo
+// Importamos el modelo de datos de las familias profesionales.
+import com.tamogr.fprecursos.data.Familia
+// Importamos el botón y la fila para organizar la cabecera.
+import androidx.compose.material3.IconButton
+import androidx.compose.foundation.layout.Row
+
+// Importamos el icono de volver.
+import androidx.compose.material.icons.filled.ArrowBack
 
 // Creamos la pantalla que mostrará las familias profesionales.
 
 
 @Composable
-fun PantallaFamilias() {
+fun PantallaFamilias(alSeleccionarFamilia: (Familia) -> Unit,alVolver: () -> Unit) {
 
     // Organizamos los elementos de la pantalla en vertical.
     Column(
@@ -56,13 +65,35 @@ fun PantallaFamilias() {
             .padding(20.dp)
     ) {
 
-        // Mostramos el título principal de la pantalla.
-        Text(
-            text = "Familias profesionales",
-            fontSize = 24.sp,
-            fontWeight = FontWeight.Bold,
-            color = TextoPrincipal
-        )
+        // Organizamos el botón de volver y el título en una misma fila.
+        Row(
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+
+            // Creamos el botón para volver a la pantalla de Inicio.
+            IconButton(
+                onClick = {
+                    // Ejecutamos la acción de volver.
+                    alVolver()
+                }
+            ) {
+
+                // Mostramos la flecha hacia atrás.
+                Icon(
+                    imageVector = Icons.Default.ArrowBack,
+                    contentDescription = "Volver a Inicio",
+                    tint = VerdePetroleo
+                )
+            }
+
+            // Mostramos el título principal de la pantalla.
+            Text(
+                text = "Familias profesionales",
+                fontSize = 24.sp,
+                fontWeight = FontWeight.Bold,
+                color = TextoPrincipal
+            )
+        }
         // Dejamos espacio entre el título y la descripción.
         Spacer(modifier = Modifier.height(8.dp))
 
@@ -85,7 +116,8 @@ fun PantallaFamilias() {
                 modifier = Modifier
                     .fillMaxWidth()
                     .clickable {
-                        // Más adelante añadiremos aquí la navegación a los ciclos.
+                        // Comunicamos qué familia ha seleccionado el usuario.
+                        alSeleccionarFamilia(familia)
                     },
                 shape = RoundedCornerShape(16.dp),
                 colors = CardDefaults.cardColors(
