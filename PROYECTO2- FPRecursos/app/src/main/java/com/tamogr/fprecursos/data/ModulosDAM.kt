@@ -58,6 +58,18 @@ val modulosDAM = listOf(
         numeroRecursos = 0
     ),
 
+    // Proyecto intermodular correspondiente al primer curso.
+    Modulo(
+        id = "dam_proyecto_1",
+        nombre = "Proyecto intermodular de desarrollo de aplicaciones multiplataforma",
+        curso = 1,
+        horas = 35,
+        descripcion = "Aplicación práctica de los conocimientos adquiridos durante el primer curso mediante un proyecto relacionado con el desarrollo de aplicaciones multiplataforma.",
+        numeroRecursos = 0
+    ),
+
+
+
 
     // MÓDULOS DE SEGUNDO CURSO
     Modulo(
@@ -113,7 +125,49 @@ val modulosDAM = listOf(
         horas = 100,
         descripcion = "Desarrollo de competencias para la empleabilidad y el emprendimiento.",
         numeroRecursos = 0
-    )
+    ),
+
+    // Módulo optativo de segundo curso.
+    Modulo(
+        id = "dam_optativo",
+        nombre = "Módulo optativo",
+        curso = 2,
+        horas = 100,
+        descripcion = "Ampliación de conocimientos y competencias mediante contenidos específicos de carácter optativo.",
+        numeroRecursos = 0
+    ),
+
+    // Módulo de digitalización aplicada al sistema productivo.
+    Modulo(
+        id = "dam_digitalizacion",
+        nombre = "Digitalización aplicada al sistema productivo (GS)",
+        curso = 2,
+        horas = 34,
+        descripcion = "Conocimiento de las tecnologías digitales y su aplicación en los procesos productivos.",
+        numeroRecursos = 0
+    ),
+
+// Módulo de sostenibilidad aplicada al sistema productivo.
+    Modulo(
+        id = "dam_sostenibilidad",
+        nombre = "Sostenibilidad aplicada al sistema productivo",
+        curso = 2,
+        horas = 34,
+        descripcion = "Aplicación de criterios de sostenibilidad y buenas prácticas ambientales en el entorno productivo.",
+        numeroRecursos = 0
+    ),
+
+    // Proyecto intermodular correspondiente al segundo curso.
+    Modulo(
+        id = "dam_proyecto_2",
+        nombre = "Proyecto intermodular de desarrollo de aplicaciones multiplataforma",
+        curso = 2,
+        horas = 100,
+        descripcion = "Desarrollo de un proyecto que integra los conocimientos y competencias adquiridos durante el ciclo.",
+        numeroRecursos = 0
+    ),
+
+
 
 )
 
