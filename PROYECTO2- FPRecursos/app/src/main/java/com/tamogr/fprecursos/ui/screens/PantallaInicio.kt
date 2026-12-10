@@ -39,6 +39,10 @@ import com.tamogr.fprecursos.data.Ciclo
 import com.tamogr.fprecursos.data.Familia
 // Importamos la pantalla que muestra las familias profesionales.
 import com.tamogr.fprecursos.ui.screens.PantallaFamilias
+// Importamos los módulos de ejemplo del ciclo DAM.
+import com.tamogr.fprecursos.data.modulosDAM
+// Importamos la pantalla que muestra los módulos.
+import com.tamogr.fprecursos.ui.screens.PantallaModulos
 
 
 @Composable
@@ -68,6 +72,11 @@ fun PantallaInicio() {
     // Guardamos el ciclo que el usuario haya seleccionado.
     var cicloSeleccionado by remember { mutableStateOf<Ciclo?>(null) }
 
+    // Guardamos si el usuario está consultando los módulos de un ciclo.
+    var mostrandoModulos by remember {
+        mutableStateOf(false)
+    }
+
     // Guardamos qué sección de la aplicación está seleccionada.
     var opcionSeleccionada by remember {
         mutableStateOf("Inicio")
@@ -81,7 +90,6 @@ fun PantallaInicio() {
     var familiaSeleccionada by remember {
         mutableStateOf<Familia?>(null)
     }
-
 
 
     // Scaffold permite mantener la barra inferior fija.
@@ -100,12 +108,11 @@ fun PantallaInicio() {
         containerColor = FondoGeneral
     ) { paddingInterior ->
 
-        // Aquí colocamos el contenido principal de Inicio.
+        // Organizamos las diferentes pantallas de la aplicación.
         Column(
             modifier = Modifier
                 .fillMaxSize()
-                .padding(paddingInterior) // Reservamos espacio para la barra inferior.
-                .verticalScroll(rememberScrollState())
+                .padding(paddingInterior)
                 .padding(20.dp)
         ) {
             // Comprobamos qué sección ha seleccionado el usuario.
@@ -153,11 +160,31 @@ fun PantallaInicio() {
             // Comprobamos si el usuario ha seleccionado la sección Módulos.
             if (opcionSeleccionada == "Módulos") {
 
-                // Si todavía no ha seleccionado una familia, mostramos las familias.
-                if (!mostrandoCiclos) {
+                // PRIMER NIVEL: mostramos los módulos del ciclo seleccionado.
+                if (mostrandoModulos) {
 
+                    // Comprobamos que hay un ciclo seleccionado.
+                    cicloSeleccionado?.let { ciclo ->
+
+                        // Mostramos la pantalla con los módulos del ciclo.
+                        PantallaModulos(
+                            ciclo = ciclo,
+
+                            // Por ahora, mostramos los datos de DAM.
+                            modulos = if (ciclo.id == "dam") modulosDAM else emptyList(),
+
+                            // Al pulsar volver, regresamos a la lista de ciclos.
+                            alVolver = {
+                                mostrandoModulos = false
+                            }
+                        )
+                    }
+
+                } else if (!mostrandoCiclos) {
+
+                    // SEGUNDO NIVEL: mostramos las familias profesionales.
                     PantallaFamilias(
-                        // Recibimos la familia que el usuario ha seleccionado.
+                        // Recibimos la familia que ha seleccionado el usuario.
                         alSeleccionarFamilia = { familia ->
                             familiaSeleccionada = familia
 
@@ -165,9 +192,10 @@ fun PantallaInicio() {
                             mostrandoCiclos = true
                         }
                     )
+
                 } else {
 
-                    // Mostramos los ciclos de la familia seleccionada.
+                    // TERCER NIVEL: mostramos los ciclos formativos.
                     PantallaCiclos(
                         // Enviamos la lista de ciclos que queremos mostrar.
                         ciclos = ciclosDestacados,
@@ -175,17 +203,23 @@ fun PantallaInicio() {
                         // Indicamos qué ciclo está seleccionado.
                         cicloSeleccionado = cicloSeleccionado,
 
-                        // Indicamos qué debe ocurrir cuando se pulse la flecha.
+                        // Indicamos qué hacer cuando se pulse la flecha.
                         alVolver = {
-                            // Volvemos a mostrar las familias profesionales.
+                            // Volvemos a mostrar las familias.
                             mostrandoCiclos = false
 
-                            // Dejamos de tener una familia seleccionada.
+                            // Limpiamos la familia seleccionada.
                             familiaSeleccionada = null
                         },
-                        // Guardamos el ciclo que ha seleccionado el usuario.
+
+                        // Al seleccionar un ciclo, guardamos cuál ha elegido el usuario.
                         alSeleccionarCiclo = { ciclo ->
+
+                            // Guardamos el ciclo que ha seleccionado el usuario.
                             cicloSeleccionado = ciclo
+
+                            // Indicamos que queremos mostrar sus módulos.
+                            mostrandoModulos = true
                         }
                     )
                 }
