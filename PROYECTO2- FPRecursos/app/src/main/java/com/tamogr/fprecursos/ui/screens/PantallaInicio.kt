@@ -43,6 +43,10 @@ import com.tamogr.fprecursos.ui.screens.PantallaFamilias
 import com.tamogr.fprecursos.data.modulosDAM
 // Importamos la pantalla que muestra los módulos.
 import com.tamogr.fprecursos.ui.screens.PantallaModulos
+// Importamos los módulos del ciclo SMR.
+import com.tamogr.fprecursos.data.modulosSMR
+// Importamos los módulos del ciclo de Informática de Oficina.
+import com.tamogr.fprecursos.data.modulosBasicaInformatica
 
 
 @Composable
@@ -170,8 +174,21 @@ fun PantallaInicio() {
                         PantallaModulos(
                             ciclo = ciclo,
 
-                            // Por ahora, mostramos los datos de DAM.
-                            modulos = if (ciclo.id == "dam") modulosDAM else emptyList(),
+                            // Seleccionamos la lista de módulos según el ciclo elegido.
+                            modulos = when (ciclo.id) {
+
+                                // Si el ciclo seleccionado es DAM, mostramos sus módulos.
+                                "dam" -> modulosDAM
+
+                                // Si el ciclo seleccionado es SMR, mostramos sus módulos.
+                                "smr" -> modulosSMR
+
+                                // Si el ciclo seleccionado es Informática de Oficina, mostramos sus módulos.
+                                "fp_basica_informatica" -> modulosBasicaInformatica
+
+                                // Si no tenemos datos del ciclo, mostramos una lista vacía.
+                                else -> emptyList()
+                            },
 
                             // Al pulsar volver, regresamos a la lista de ciclos.
                             alVolver = {
