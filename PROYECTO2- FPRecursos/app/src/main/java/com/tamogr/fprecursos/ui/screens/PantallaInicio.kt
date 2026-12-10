@@ -47,6 +47,8 @@ import com.tamogr.fprecursos.ui.screens.PantallaModulos
 import com.tamogr.fprecursos.data.modulosSMR
 // Importamos los módulos del ciclo de Informática de Oficina.
 import com.tamogr.fprecursos.data.modulosBasicaInformatica
+// Importamos la lista de módulos del ciclo DAW.
+import com.tamogr.fprecursos.data.modulosDAW
 
 
 @Composable
@@ -185,6 +187,9 @@ fun PantallaInicio() {
 
                                 // Si el ciclo seleccionado es Informática de Oficina, mostramos sus módulos.
                                 "fp_basica_informatica" -> modulosBasicaInformatica
+
+                                // Si el ciclo seleccionado es DAW, mostramos sus módulos.
+                                "daw" -> modulosDAW
 
                                 // Si no tenemos datos del ciclo, mostramos una lista vacía.
                                 else -> emptyList()
