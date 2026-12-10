@@ -36,7 +36,7 @@ En esta sección se recopilan los proyectos realizados durante el módulo Proyec
 
 | Recursos del proyecto | Enlaces de acceso |
 | :-------------------- | :---------------- |
-| 📖 Documentación | [Ver documentación](https://github.com/tamorillo/Proyecto_Intermodular_2/tree/main/PROYECTO2-%20FPRecursos) |
+| 📖 Documentación | [Ver documentación](https://github.com/tamorillo/Proyecto_Intermodular_2/tree/main/PROYECTO2-%20FPRecursos/Documentos) |
 | 💻 Código fuente | [Ver repositorio](https://github.com/tamorillo/Proyecto_Intermodular_2/tree/main/PROYECTO2-%20FPRecursos) |
 
 <br>
