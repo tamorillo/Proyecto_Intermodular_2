@@ -4,7 +4,6 @@ package com.tamogr.fprecursos.ui.screens
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.verticalScroll
 
 // Componentes visuales de Compose.
 import androidx.compose.material.icons.Icons
@@ -33,6 +32,7 @@ import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 // Forma de las esquinas de las tarjetas.
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.verticalScroll
 // Color blanco para las tarjetas.
 import com.tamogr.fprecursos.ui.theme.Blanco
 // Creamos la pantalla que mostrará los módulos de un ciclo.
@@ -54,7 +54,7 @@ fun PantallaModulos(
     // Organizamos los elementos de la pantalla en vertical.
     Column(
         modifier = Modifier
-            .fillMaxSize()
+            .fillMaxWidth()
             .background(FondoGeneral)
             .verticalScroll(rememberScrollState())
             .padding(20.dp)
