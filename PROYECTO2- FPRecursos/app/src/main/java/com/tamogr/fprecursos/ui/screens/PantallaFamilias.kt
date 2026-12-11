@@ -50,10 +50,14 @@ import androidx.compose.foundation.layout.Row
 
 // Importamos el icono de volver.
 import androidx.compose.material.icons.filled.ArrowBack
+import androidx.compose.ui.res.stringResource
+import com.tamogr.fprecursos.R
+
+
+
+
 
 // Creamos la pantalla que mostrará las familias profesionales.
-
-
 @Composable
 fun PantallaFamilias(alSeleccionarFamilia: (Familia) -> Unit,alVolver: () -> Unit) {
 
@@ -88,7 +92,7 @@ fun PantallaFamilias(alSeleccionarFamilia: (Familia) -> Unit,alVolver: () -> Uni
 
             // Mostramos el título principal de la pantalla.
             Text(
-                text = "Familias profesionales",
+                text = stringResource(R.string.titulo_familias),
                 fontSize = 24.sp,
                 fontWeight = FontWeight.Bold,
                 color = TextoPrincipal
@@ -99,7 +103,7 @@ fun PantallaFamilias(alSeleccionarFamilia: (Familia) -> Unit,alVolver: () -> Uni
 
         // Explicamos al usuario qué puede hacer en esta sección.
         Text(
-            text = "Selecciona una familia profesional para consultar sus ciclos formativos.",
+            text = stringResource(R.string.descripcion_familias),
             fontSize = 14.sp,
             color = TextoSecundario
         )

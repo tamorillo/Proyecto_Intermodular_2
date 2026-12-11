@@ -1,3 +1,37 @@
 <resources>
+    <!-- Nombre de la aplicación. -->
     <string name="app_name">FPRecursos</string>
+
+    <!-- Textos de la tarjeta de bienvenida. -->
+    <string name="bienvenida_intro">Todo lo que necesitas para tu FP</string>
+    <string name="bienvenida_titulo">Estudia mejor, a tu ritmo</string>
+    <string name="bienvenida_descripcion">Encuentra módulos, apuntes y recursos para avanzar cada día</string>
+    <!-- Título de la sección de ciclos formativos. -->
+    <string name="titulo_ciclos_formativos">Ciclos formativos</string>
+    <!-- Descripción de la pantalla de ciclos formativos. -->
+    <string name="descripcion_ciclos_formativos">Selecciona un ciclo formativo para consultar sus módulos.</string>
+    <!-- Textos de las opciones de la barra de navegación. -->
+    <string name="nav_inicio">Inicio</string>
+    <string name="nav_modulos">Módulos</string>
+    <string name="nav_recursos">Recursos</string>
+    <!-- Texto que aparece como indicación dentro del buscador de ciclos. -->
+    <string name="placeholder_buscador_ciclos">¿Qué ciclo estás buscando?</string>
+    <!-- Nombre y eslogan que aparecen en la cabecera de la aplicación. -->
+    <string name="nombre_app_cabecera">FPRecursos</string>
+    <string name="eslogan_app">Aprende · Avanza · Crece</string>
+    <!-- Mensaje que aparece cuando no se encuentran ciclos. -->
+    <string name="sin_ciclos_encontrados">No se encontraron ciclos</string>
+    <!-- Título de la sección de ciclos destacados. -->
+    <string name="titulo_ciclos_destacados">Ciclos destacados</string>
+    <!-- Número de ciclos disponibles, utilizando un marcador para la cantidad. -->
+    <string name="numero_ciclos">%1$d ciclos</string>
+    <!-- Título de la pantalla de familias profesionales. -->
+    <string name="titulo_familias">Familias profesionales</string>
+    <!-- Descripción de la pantalla de familias profesionales. -->
+    <string name="descripcion_familias">Selecciona una familia profesional para consultar sus ciclos formativos.</string>
+    <!-- Descripción de la pantalla de módulos. -->
+    <string name="descripcion_modulos">Consulta los módulos profesionales de este ciclo.</string>
+    <!-- Títulos de los cursos. -->
+    <string name="titulo_primer_curso">1.º CURSO</string>
+    <string name="titulo_segundo_curso">2.º CURSO</string>
 </resources>

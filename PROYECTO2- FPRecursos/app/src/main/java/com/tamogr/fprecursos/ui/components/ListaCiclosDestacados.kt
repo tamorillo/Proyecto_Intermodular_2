@@ -10,6 +10,8 @@ import androidx.compose.ui.unit.sp
 import com.tamogr.fprecursos.data.Ciclo
 // Permite mostrar textos en pantalla.
 import androidx.compose.material3.Text
+import androidx.compose.ui.res.stringResource
+import com.tamogr.fprecursos.R
 
 // Permite configurar el tamaño del texto.
 import androidx.compose.ui.unit.sp
@@ -27,7 +29,7 @@ fun ListaCiclosDestacados(
 
         // Mostramos un mensaje cuando no hay coincidencias.
         Text(
-            text = "No se encontraron ciclos",
+            text = stringResource(R.string.sin_ciclos_encontrados),
             color = com.tamogr.fprecursos.ui.theme.TextoSecundario,
             fontSize = 14.sp
         )

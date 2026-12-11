@@ -33,12 +33,13 @@ import androidx.compose.material3.CardDefaults
 // Forma de las esquinas de las tarjetas.
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.ui.res.stringResource
 // Color blanco para las tarjetas.
 import com.tamogr.fprecursos.ui.theme.Blanco
+import com.tamogr.fprecursos.R
+
+
 // Creamos la pantalla que mostrará los módulos de un ciclo.
-
-
-
 @Composable
 fun PantallaModulos(
     // Recibimos el ciclo que ha seleccionado el usuario.
@@ -93,7 +94,7 @@ fun PantallaModulos(
 
         // Explicamos qué información encontrará el usuario.
         Text(
-            text = "Consulta los módulos profesionales de este ciclo.",
+            text = stringResource(R.string.descripcion_modulos),
             fontSize = 14.sp,
             color = TextoSecundario
         )
@@ -103,7 +104,7 @@ fun PantallaModulos(
 
         // Mostramos el título del primer curso.
         Text(
-            text = "1.º CURSO",
+            text = stringResource(R.string.titulo_primer_curso),
             fontSize = 18.sp,
             fontWeight = FontWeight.Bold,
             color = VerdePetroleo
@@ -164,7 +165,7 @@ fun PantallaModulos(
 
         // Mostramos el título del segundo curso.
         Text(
-            text = "2.º CURSO",
+            text = stringResource(R.string.titulo_segundo_curso),
             fontSize = 18.sp,
             fontWeight = FontWeight.Bold,
             color = VerdePetroleo

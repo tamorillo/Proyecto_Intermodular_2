@@ -13,6 +13,11 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.tamogr.fprecursos.ui.theme.VerdePetroleo
 import com.tamogr.fprecursos.ui.theme.Blanco
+// Permite utilizar los textos guardados en strings.xml.
+import androidx.compose.ui.res.stringResource
+
+// Permite acceder a los recursos de la aplicación.
+import com.tamogr.fprecursos.R
 
 @Composable
 fun TarjetaBienvenida() {
@@ -35,14 +40,14 @@ fun TarjetaBienvenida() {
 
             // Texto introductorio de la tarjeta.
             Text(
-                text = "Todo lo que necesitas para tu FP",
+                text = stringResource(R.string.bienvenida_intro),
                 color = Blanco,
                 fontSize = 12.sp
             )
 
             // Título principal de bienvenida.
             Text(
-                text = "Estudia mejor, a tu ritmo",
+                text = stringResource(R.string.bienvenida_titulo),
                 color = Blanco,
                 fontSize = 21.sp,
                 fontWeight = FontWeight.Bold,
@@ -51,7 +56,7 @@ fun TarjetaBienvenida() {
 
             // Descripción que explica el objetivo de la aplicación.
             Text(
-                text = "Encuentra módulos, apuntes y recursos para avanzar cada día",
+                text = stringResource(R.string.bienvenida_descripcion),
                 color = Blanco,
                 fontSize = 13.sp,
                 modifier = Modifier.padding(top = 6.dp)

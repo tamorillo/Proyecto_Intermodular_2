@@ -40,6 +40,11 @@ import androidx.compose.runtime.remember
 // Permite leer y modificar el valor del estado.
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.setValue
+// Permite utilizar los textos guardados en strings.xml.
+import androidx.compose.ui.res.stringResource
+
+// Permite acceder a los recursos de la aplicación.
+import com.tamogr.fprecursos.R
 
 
 
@@ -63,7 +68,7 @@ fun BarraNavegacionInferior(
 
         // Primera opción: Inicio.
         OpcionNavegacion(
-            titulo = "Inicio",
+            titulo = stringResource(R.string.nav_inicio),
             icono = Icons.Default.Home,
             seleccionada = opcionSeleccionada == "Inicio",
                     alPulsar = {
@@ -74,7 +79,7 @@ fun BarraNavegacionInferior(
 
         // Segunda opción: Módulos.
         OpcionNavegacion(
-            titulo = "Módulos",
+            titulo = stringResource(R.string.nav_modulos),
             icono = Icons.Default.School,
             seleccionada = opcionSeleccionada == "Módulos",
                     alPulsar = {
@@ -85,7 +90,7 @@ fun BarraNavegacionInferior(
 
         // Tercera opción: Recursos.
         OpcionNavegacion(
-            titulo = "Recursos",
+            titulo = stringResource(R.string.nav_recursos),
             icono = Icons.Default.Folder,
             seleccionada = opcionSeleccionada == "Recursos",
             alPulsar = {

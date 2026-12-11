@@ -7,11 +7,13 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.tamogr.fprecursos.ui.theme.VerdeOscuro
 import com.tamogr.fprecursos.ui.theme.TextoSecundario
+import com.tamogr.fprecursos.R
 
 @Composable
 fun CabeceraApp() {
@@ -32,7 +34,7 @@ fun CabeceraApp() {
 
             // Mostramos el nombre de nuestra aplicación.
             Text(
-                text = "FPRecursos",
+                text = stringResource(R.string.nombre_app_cabecera),
                 color = VerdeOscuro,
                 fontSize = 23.sp,
                 fontWeight = FontWeight.Bold
@@ -40,7 +42,7 @@ fun CabeceraApp() {
 
             // Mostramos el eslogan debajo del nombre.
             Text(
-                text = "Aprende · Avanza · Crece",
+                text = stringResource(R.string.eslogan_app),
                 color = TextoSecundario,
                 fontSize = 12.sp
             )

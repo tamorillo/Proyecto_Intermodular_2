@@ -12,10 +12,12 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.tamogr.fprecursos.ui.theme.Blanco
 import com.tamogr.fprecursos.ui.theme.TextoSecundario
+import com.tamogr.fprecursos.R
 
 // El buscador recibe el texto y una función para comunicar los cambios.
 @Composable
@@ -42,7 +44,7 @@ fun BuscadorCiclos(
         // Texto que aparece cuando el buscador está vacío.
         placeholder = {
             Text(
-                text = "¿Qué ciclo estás buscando?",
+                text = stringResource(R.string.placeholder_buscador_ciclos),
                 color = TextoSecundario,
                 fontSize = 13.sp
             )

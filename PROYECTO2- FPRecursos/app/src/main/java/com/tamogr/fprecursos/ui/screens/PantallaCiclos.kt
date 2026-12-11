@@ -46,9 +46,11 @@ import androidx.compose.material.icons.filled.ArrowBack
 
 // Importamos el componente de botón.
 import androidx.compose.material3.IconButton
+import androidx.compose.ui.res.stringResource
 import com.tamogr.fprecursos.ui.theme.VerdeSeleccionado
 
-// Recibimos la lista de ciclos que mostraremos en la pantalla.
+// Permite acceder a los recursos de la aplicación.
+import com.tamogr.fprecursos.R
 
 
 @Composable
@@ -85,7 +87,7 @@ fun PantallaCiclos(ciclos: List<Ciclo>,cicloSeleccionado: Ciclo?,alVolver: () ->
 
             // Mostramos el título principal de la pantalla.
             Text(
-                text = "Ciclos formativos",
+                text = stringResource(R.string.titulo_ciclos_formativos),
                 fontSize = 24.sp,
                 fontWeight = FontWeight.Bold,
                 color = TextoPrincipal
@@ -97,7 +99,7 @@ fun PantallaCiclos(ciclos: List<Ciclo>,cicloSeleccionado: Ciclo?,alVolver: () ->
 
         // Explicamos al usuario qué encontrará en esta pantalla.
         Text(
-            text = "Selecciona un ciclo formativo para consultar sus módulos.",
+            text = stringResource(R.string.descripcion_ciclos_formativos),
             fontSize = 14.sp,
             color = TextoSecundario
         )
