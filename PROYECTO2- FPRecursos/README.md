@@ -88,6 +88,11 @@ También se ha implementado la selección visual de los ciclos y la navegación 
 **Estado del Sprint 1:** Completado. Las funcionalidades implementadas se han probado en el emulador Android utilizando datos de ejemplo.
 
 ---
+### 📋 Organización y seguimiento del proyecto
+
+La planificación y el seguimiento de las tareas de FPRecursos se realizan mediante Trello, utilizando un tablero para organizar el Product Backlog y los diferentes Sprints.
+
+**Tablero de Trello:** [Ver planificación del proyecto](https://trello.com/invite/b/6b06f1739a3cf38ceb433b3b/ATTI4fe84575696e4cc44e36c1089a865ddd88F36DA7/fprecursos-👩🎓-proyecto-2)
 
 ## 👨‍💻 Proyecto académico
 
