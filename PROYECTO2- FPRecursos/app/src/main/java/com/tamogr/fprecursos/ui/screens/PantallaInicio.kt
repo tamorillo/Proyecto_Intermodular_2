@@ -56,6 +56,8 @@ import com.tamogr.fprecursos.data.modulosDAW
 import com.tamogr.fprecursos.data.recursosEjemplo
 // Importamos la pantalla de selección de ciclos para Recursos.
 import com.tamogr.fprecursos.ui.screens.PantallaRecursos
+// Importamos la pantalla que muestra los detalles de un recurso.
+import com.tamogr.fprecursos.ui.screens.PantallaDetalleRecurso
 
 @Composable
 fun PantallaInicio() {
@@ -292,9 +294,27 @@ fun PantallaInicio() {
                 // Comprobamos si el usuario ha seleccionado Recursos.
                 if (opcionSeleccionada == "Recursos") {
 
+                    // Si hay un recurso seleccionado, mostramos sus detalles.
+                    if (recursoSeleccionado != null) {
 
-                    // Si estamos consultando los recursos de un módulo...
-                    if (mostrandoListaRecursos && moduloSeleccionadoRecursos != null) {
+                        PantallaDetalleRecurso(
+                            // Enviamos el recurso seleccionado.
+                            recurso = recursoSeleccionado!!,
+
+                            // Enviamos el nombre del módulo al que pertenece.
+                            nombreModulo = moduloSeleccionadoRecursos!!.nombre,
+
+                            // Enviamos el nombre del ciclo seleccionado.
+                            nombreCiclo = cicloSeleccionadoRecursos!!.nombre,
+
+                            // Volvemos a la lista de recursos.
+                            alVolver = {
+                                recursoSeleccionado = null
+                            }
+                        )
+
+                        // Si estamos consultando los recursos de un módulo...
+                    } else if (mostrandoListaRecursos && moduloSeleccionadoRecursos != null) {
 
                         // Mostramos los recursos correspondientes a ese módulo.
                         PantallaListaRecursos(
@@ -350,10 +370,7 @@ fun PantallaInicio() {
                             }
                         )
                     }
-
-
                 }
-
             }
         }
     }
