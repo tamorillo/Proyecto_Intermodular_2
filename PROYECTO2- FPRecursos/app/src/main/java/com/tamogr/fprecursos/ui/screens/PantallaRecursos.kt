@@ -2,10 +2,12 @@
 package com.tamogr.fprecursos.ui.screens
 
 // Importamos los modelos de ciclos, módulos y recursos.
+import androidx.compose.foundation.background
 import com.tamogr.fprecursos.data.Ciclo
 import com.tamogr.fprecursos.data.Modulo
 // Importamos los elementos necesarios de Jetpack Compose.
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -20,7 +22,6 @@ import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.Text
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -31,15 +32,17 @@ import com.tamogr.fprecursos.ui.theme.VerdePetroleo
 // Importamos el icono de flecha hacia atrás.
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.ArrowBack
-
 // Importamos los componentes del botón.
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.ui.text.font.FontWeight
-
+// Importamos el icono de flecha hacia delante.
+import androidx.compose.material.icons.filled.ArrowForward
+import androidx.compose.ui.graphics.Color
 // Importamos los colores de nuestra aplicación.
 import com.tamogr.fprecursos.ui.theme.TextoPrincipal
 import com.tamogr.fprecursos.ui.theme.TextoSecundario
+import com.tamogr.fprecursos.ui.theme.VerdeSeleccionado
 
 
 // Mostramos los ciclos disponibles o los módulos del ciclo elegido.
@@ -76,8 +79,8 @@ fun PantallaRecursos(
             Text(
                 text = "Recursos educativos",
                 fontSize = 24.sp,
-                color = VerdePetroleo,
-                style = MaterialTheme.typography.titleLarge
+                color = TextoPrincipal,
+                fontWeight = FontWeight.Bold,
             )
 
             // Añadimos una pequeña separación.
@@ -87,7 +90,8 @@ fun PantallaRecursos(
             Text(
                 text = "Selecciona un ciclo formativo para consultar sus módulos y encontrar recursos educativos.",
                 fontSize = 14.sp,
-                color = MaterialTheme.colorScheme.onSurfaceVariant
+                color = TextoPrincipal,
+                fontWeight = FontWeight.Medium
             )
 
             // Separamos la explicación de la lista.
@@ -117,24 +121,44 @@ fun PantallaRecursos(
                         Row(
                             modifier = Modifier
                                 .fillMaxWidth()
-                                .padding(16.dp),
-                            verticalAlignment = Alignment.CenterVertically
+                                .padding(18.dp),
+                            verticalAlignment = Alignment.CenterVertically,
+                            horizontalArrangement = Arrangement.SpaceBetween
                         ) {
-                            // Mostramos el nombre y el nivel del ciclo.
-                            Column {
+
+                            // Agrupamos el nombre y el nivel del ciclo.
+                            Column(
+                                modifier = Modifier.weight(1f)
+                            ) {
+
+                                // Mostramos el nombre del ciclo formativo.
                                 Text(
                                     text = ciclo.nombre,
                                     color = VerdePetroleo,
-                                    style = MaterialTheme.typography.titleMedium
+                                    style = MaterialTheme.typography.titleMedium,
+                                    fontWeight = FontWeight.Bold
                                 )
 
+                                // Separamos el nombre del nivel.
+                                Spacer(modifier = Modifier.size(6.dp))
+
+                                // Mostramos el grado formativo.
                                 Text(
                                     text = ciclo.nivel,
-                                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                                    style = MaterialTheme.typography.bodyMedium
+                                    color = Color(0xFF47766F),
+                                    style = MaterialTheme.typography.bodyMedium,
+                                    fontWeight = FontWeight.SemiBold
                                 )
                             }
+
+                            // Añadimos una flecha para indicar que se puede pulsar.
+                            Icon(
+                                imageVector = Icons.Default.ArrowForward,
+                                contentDescription = "Consultar ciclo",
+                                tint = VerdePetroleo
+                            )
                         }
+
                     }
                 }
             }
@@ -277,13 +301,29 @@ fun PantallaRecursos(
                             // Dejamos espacio antes de la indicación final.
                             Spacer(modifier = Modifier.size(12.dp))
 
-                            // Indicamos que se puede pulsar la tarjeta.
-                            Text(
-                                text = "Consultar recursos →",
-                                color = VerdePetroleo,
-                                style = MaterialTheme.typography.labelLarge,
-                                fontWeight = FontWeight.SemiBold
-                            )
+                            // Dejamos espacio antes de la indicación final.
+                            Spacer(modifier = Modifier.size(16.dp))
+
+                            // Creamos una zona sombreada para indicar que se puede pulsar.
+                            Box(
+                                modifier = Modifier
+                                    .fillMaxWidth()
+                                    .background(
+                                        color = VerdeSeleccionado,
+                                        shape = RoundedCornerShape(10.dp)
+                                    )
+                                    .padding(vertical = 10.dp),
+                                contentAlignment = Alignment.Center
+                            ) {
+
+                                // Mostramos el texto centrado dentro de la zona sombreada.
+                                Text(
+                                    text = "Consultar recursos",
+                                    color = VerdePetroleo,
+                                    style = MaterialTheme.typography.labelLarge,
+                                    fontWeight = FontWeight.SemiBold
+                                )
+                            }
                         }
                     }
                 }
