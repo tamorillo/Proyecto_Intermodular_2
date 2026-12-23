@@ -59,7 +59,7 @@ import com.tamogr.fprecursos.R
 
 // Creamos la pantalla que mostrará las familias profesionales.
 @Composable
-fun PantallaFamilias(alSeleccionarFamilia: (Familia) -> Unit,alVolver: () -> Unit) {
+fun PantallaFamilias(alSeleccionarFamilia: (Familia) -> Unit) {
 
     // Organizamos los elementos de la pantalla en vertical.
     Column(
@@ -69,35 +69,13 @@ fun PantallaFamilias(alSeleccionarFamilia: (Familia) -> Unit,alVolver: () -> Uni
             .padding(20.dp)
     ) {
 
-        // Organizamos el botón de volver y el título en una misma fila.
-        Row(
-            verticalAlignment = Alignment.CenterVertically
-        ) {
-
-            // Creamos el botón para volver a la pantalla de Inicio.
-            IconButton(
-                onClick = {
-                    // Ejecutamos la acción de volver.
-                    alVolver()
-                }
-            ) {
-
-                // Mostramos la flecha hacia atrás.
-                Icon(
-                    imageVector = Icons.Default.ArrowBack,
-                    contentDescription = "Volver a Inicio",
-                    tint = VerdePetroleo
-                )
-            }
-
-            // Mostramos el título principal de la pantalla.
-            Text(
-                text = stringResource(R.string.titulo_familias),
-                fontSize = 24.sp,
-                fontWeight = FontWeight.Bold,
-                color = TextoPrincipal
-            )
-        }
+        // Mostramos el título principal de la pantalla.
+        Text(
+            text = stringResource(R.string.titulo_familias),
+            fontSize = 24.sp,
+            fontWeight = FontWeight.Bold,
+            color = TextoPrincipal
+        )
         // Dejamos espacio entre el título y la descripción.
         Spacer(modifier = Modifier.height(8.dp))
 
