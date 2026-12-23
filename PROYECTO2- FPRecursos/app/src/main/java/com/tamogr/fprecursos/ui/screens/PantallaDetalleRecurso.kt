@@ -31,6 +31,16 @@ import com.tamogr.fprecursos.data.Recurso
 import com.tamogr.fprecursos.ui.theme.TextoPrincipal
 import com.tamogr.fprecursos.ui.theme.VerdePetroleo
 
+// Importamos la herramienta para abrir enlaces externos.
+import android.content.Intent
+import android.net.Uri
+
+// Importamos el botón de Jetpack Compose.
+import androidx.compose.material3.Button
+
+// Nos permite acceder al contexto de Android.
+import androidx.compose.ui.platform.LocalContext
+
 // Mostramos los detalles del recurso educativo seleccionado.
 @Composable
 fun PantallaDetalleRecurso(
@@ -44,8 +54,12 @@ fun PantallaDetalleRecurso(
     nombreCiclo: String,
 
     // Acción para volver a la lista de recursos.
-    alVolver: () -> Unit
+    alVolver: () -> Unit,
+
 ) {
+    // Obtenemos el contexto necesario para abrir enlaces externos.
+    val contexto = LocalContext.current
+
     // Organizamos los elementos de la pantalla en vertical.
     Column(
         modifier = Modifier
@@ -133,5 +147,24 @@ fun PantallaDetalleRecurso(
             fontSize = 16.sp,
             color = TextoPrincipal
         )
+        // Añadimos separación antes del botón.
+        Spacer(modifier = Modifier.size(24.dp))
+
+        // Creamos un botón para abrir el recurso educativo.
+        Button(
+            onClick = {
+                // Creamos una acción para abrir el enlace del recurso.
+                val intent = Intent(
+                    Intent.ACTION_VIEW,
+                    Uri.parse(recurso.enlace)
+                )
+
+                // Ejecutamos la acción para abrir el enlace.
+                contexto.startActivity(intent)
+            }
+        ) {
+            // Mostramos el texto del botón.
+            Text(text = "Abrir recurso")
+        }
     }
 }
