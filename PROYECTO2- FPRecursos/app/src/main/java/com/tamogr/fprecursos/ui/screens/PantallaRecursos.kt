@@ -39,6 +39,7 @@ import androidx.compose.ui.text.font.FontWeight
 
 // Importamos los colores de nuestra aplicación.
 import com.tamogr.fprecursos.ui.theme.TextoPrincipal
+import com.tamogr.fprecursos.ui.theme.TextoSecundario
 
 
 // Mostramos los ciclos disponibles o los módulos del ciclo elegido.
@@ -180,7 +181,8 @@ fun PantallaRecursos(
             Text(
                 text = "Selecciona un módulo para consultar sus recursos.",
                 fontSize = 14.sp,
-                color = MaterialTheme.colorScheme.onSurfaceVariant
+                color = TextoPrincipal,
+                fontWeight = FontWeight.Medium
             )
 
             // Añadimos espacio antes de la lista de módulos.
@@ -206,50 +208,81 @@ fun PantallaRecursos(
                             containerColor = Blanco
                         )
                     ) {
-                        // Organizamos los datos del módulo.
+                        // Organizamos los datos del módulo dentro de la tarjeta.
                         Column(
                             modifier = Modifier
                                 .fillMaxWidth()
-                                .padding(16.dp)
+                                .padding(18.dp)
                         ) {
-                            // Indicamos el curso al que pertenece.
+
+                            // Mostramos el curso en una etiqueta pequeña.
                             Text(
                                 text = "${modulo.curso}º CURSO",
-                                color = VerdePetroleo,
-                                style = MaterialTheme.typography.labelMedium
+                                color = TextoSecundario,
+                                style = MaterialTheme.typography.labelMedium,
+                                fontWeight = FontWeight.Bold
                             )
 
-                            // Mostramos el nombre del módulo.
+                            // Dejamos espacio antes del nombre del módulo.
+                            Spacer(modifier = Modifier.size(6.dp))
+
+                            // Destacamos el nombre del módulo.
                             Text(
                                 text = modulo.nombre,
                                 color = VerdePetroleo,
-                                style = MaterialTheme.typography.titleMedium
+                                style = MaterialTheme.typography.titleMedium,
+                                fontWeight = FontWeight.Bold
                             )
 
-                            // Mostramos una breve descripción.
+                            // Separamos el título de la descripción.
+                            Spacer(modifier = Modifier.size(10.dp))
+
+                            // Mostramos una explicación breve del módulo.
                             Text(
                                 text = modulo.descripcion,
-                                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                color = TextoPrincipal,
                                 style = MaterialTheme.typography.bodyMedium
                             )
 
-                            // Mostramos las horas del módulo.
-                            Text(
-                                text = "${modulo.horas} horas",
-                                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                                style = MaterialTheme.typography.bodySmall
-                            )
+                            // Separamos la descripción de los datos adicionales.
+                            Spacer(modifier = Modifier.size(16.dp))
 
-                            // Mostramos cuántos recursos educativos tiene disponibles.
+                            // Agrupamos las horas y los recursos en una misma fila.
+                            Row(
+                                modifier = Modifier.fillMaxWidth(),
+                                horizontalArrangement = Arrangement.SpaceBetween,
+                                verticalAlignment = Alignment.CenterVertically
+                            ) {
+
+                                // Mostramos las horas del módulo.
+                                Text(
+                                    text = "${modulo.horas} horas",
+                                    color = TextoSecundario,
+                                    style = MaterialTheme.typography.bodySmall
+                                )
+
+                                // Mostramos el número de recursos disponibles.
+                                Text(
+                                    text = when (modulo.numeroRecursos) {
+                                        0 -> "Sin recursos"
+                                        1 -> "1 recurso disponible"
+                                        else -> "${modulo.numeroRecursos} recursos disponibles"
+                                    },
+                                    color = VerdePetroleo,
+                                    style = MaterialTheme.typography.bodySmall,
+                                    fontWeight = FontWeight.SemiBold
+                                )
+                            }
+
+                            // Dejamos espacio antes de la indicación final.
+                            Spacer(modifier = Modifier.size(12.dp))
+
+                            // Indicamos que se puede pulsar la tarjeta.
                             Text(
-                                text = when (modulo.numeroRecursos) {
-                                    0 -> "Sin recursos"
-                                    1 -> "1 recurso disponible"
-                                    else -> "${modulo.numeroRecursos} recursos disponibles"
-                                },
+                                text = "Consultar recursos →",
                                 color = VerdePetroleo,
-                                style = MaterialTheme.typography.bodySmall,
-                                fontWeight = FontWeight.Medium
+                                style = MaterialTheme.typography.labelLarge,
+                                fontWeight = FontWeight.SemiBold
                             )
                         }
                     }
