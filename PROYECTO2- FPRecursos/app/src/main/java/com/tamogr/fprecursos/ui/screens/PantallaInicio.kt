@@ -39,6 +39,8 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import com.tamogr.fprecursos.data.Ciclo
 import com.tamogr.fprecursos.data.Familia
+import com.tamogr.fprecursos.data.Modulo
+import com.tamogr.fprecursos.data.Recurso
 // Importamos la pantalla que muestra las familias profesionales.
 import com.tamogr.fprecursos.ui.screens.PantallaFamilias
 // Importamos los módulos de ejemplo del ciclo DAM.
@@ -51,7 +53,9 @@ import com.tamogr.fprecursos.data.modulosSMR
 import com.tamogr.fprecursos.data.modulosBasicaTelecomunicaciones
 // Importamos la lista de módulos del ciclo DAW.
 import com.tamogr.fprecursos.data.modulosDAW
-
+import com.tamogr.fprecursos.data.recursosEjemplo
+// Importamos la pantalla de selección de ciclos para Recursos.
+import com.tamogr.fprecursos.ui.screens.PantallaRecursos
 
 @Composable
 fun PantallaInicio() {
@@ -99,6 +103,32 @@ fun PantallaInicio() {
         mutableStateOf<Familia?>(null)
     }
 
+    // Guardamos el ciclo seleccionado en la sección de Recursos.
+    var cicloSeleccionadoRecursos by remember { mutableStateOf<Ciclo?>(null) }
+
+
+    // Guardamos el módulo seleccionado en la sección de Recursos.
+    var moduloSeleccionadoRecursos by remember {
+        mutableStateOf<Modulo?>(null)
+    }
+
+
+    // Indicamos si estamos mostrando los recursos de un módulo.
+    var mostrandoListaRecursos by remember {
+        mutableStateOf(false)
+    }
+
+
+    // Guardamos el recurso seleccionado para consultar sus detalles.
+    var recursoSeleccionado by remember {
+        mutableStateOf<Recurso?>(null)
+    }
+
+
+    // Buscamos los recursos que pertenecen al módulo seleccionado.
+    val recursosDelModulo = recursosEjemplo.filter { recurso ->
+        recurso.moduloId == moduloSeleccionadoRecursos?.id
+    }
 
     // Scaffold permite mantener la barra inferior fija.
     Scaffold(
@@ -222,7 +252,7 @@ fun PantallaInicio() {
 
                     } else if (!mostrandoCiclos) {
 
-                        // SEGUNDO NIVEL: mostramos las familias profesionales.
+                        // Mostramos las familias profesionales.
                         PantallaFamilias(
                             // Recibimos la familia que ha seleccionado el usuario.
                             alSeleccionarFamilia = { familia ->
@@ -231,15 +261,12 @@ fun PantallaInicio() {
                                 // Indicamos que ahora queremos mostrar los ciclos.
                                 mostrandoCiclos = true
                             },
-                                    // Volvemos a la pantalla de Inicio al pulsar la flecha.
-                                    alVolver = {
-                                opcionSeleccionada = "Inicio"
-                            }
+
                         )
 
                     } else {
 
-                        // TERCER NIVEL: mostramos los ciclos formativos.
+                        // Mostramos los ciclos formativos.
                         PantallaCiclos(
                             // Enviamos la lista de ciclos que queremos mostrar.
                             ciclos = ciclosDestacados,
@@ -265,8 +292,66 @@ fun PantallaInicio() {
                 // Comprobamos si el usuario ha seleccionado Recursos.
                 if (opcionSeleccionada == "Recursos") {
 
-                    // Mostramos un mensaje provisional hasta desarrollar esta sección.
-                    Text(text = "Próximamente: recursos educativos")
+
+                    // Si estamos consultando los recursos de un módulo...
+                    if (mostrandoListaRecursos && moduloSeleccionadoRecursos != null) {
+
+                        // Mostramos los recursos correspondientes a ese módulo.
+                        PantallaListaRecursos(
+                            // Enviamos el nombre del módulo seleccionado.
+                            nombreModulo = moduloSeleccionadoRecursos!!.nombre,
+
+                            // Enviamos únicamente los recursos de ese módulo.
+                            recursos = recursosDelModulo,
+
+                            // Volvemos a la lista de módulos.
+                            alVolver = {
+                                mostrandoListaRecursos = false
+                            },
+
+                            // Guardamos el recurso que ha seleccionado el usuario.
+                            alSeleccionarRecurso = { recurso ->
+                                recursoSeleccionado = recurso
+                            }
+                        )
+
+                    } else {
+
+                        // Si todavía no estamos viendo los recursos, mostramos los ciclos y módulos.
+                        PantallaRecursos(
+                            ciclos = ciclosDestacados,
+
+                            cicloSeleccionado = cicloSeleccionadoRecursos,
+
+                            modulos = when (cicloSeleccionadoRecursos?.id) {
+                                "dam" -> modulosDAM
+                                "smr" -> modulosSMR
+                                "fp_basica_telecomunicaciones" -> modulosBasicaTelecomunicaciones
+                                "daw" -> modulosDAW
+                                else -> emptyList()
+                            },
+
+                            // Guardamos el ciclo seleccionado.
+                            alSeleccionarCiclo = { ciclo ->
+                                cicloSeleccionadoRecursos = ciclo
+                            },
+
+                            // Volvemos a la lista de ciclos.
+                            alVolver = {
+                                cicloSeleccionadoRecursos = null
+                                moduloSeleccionadoRecursos = null
+                                mostrandoListaRecursos = false
+                            },
+
+                            // Guardamos el módulo seleccionado y mostramos sus recursos.
+                            alSeleccionarModulo = { modulo ->
+                                moduloSeleccionadoRecursos = modulo
+                                mostrandoListaRecursos = true
+                            }
+                        )
+                    }
+
+
                 }
 
             }
