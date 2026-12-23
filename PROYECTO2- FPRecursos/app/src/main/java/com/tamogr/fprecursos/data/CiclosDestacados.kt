@@ -5,7 +5,9 @@ import androidx.compose.material.icons.filled.Code
 import androidx.compose.material.icons.filled.Computer
 import androidx.compose.material.icons.filled.Devices
 import androidx.compose.material.icons.filled.MenuBook
+import androidx.compose.material.icons.filled.Wifi
 import androidx.compose.ui.graphics.Color
+import com.tamogr.fprecursos.ui.theme.VerdePetroleo
 
 // Guardamos los cuatro ciclos que aparecerán en la pantalla de Inicio.
 val ciclosDestacados = listOf(
@@ -28,13 +30,13 @@ val ciclosDestacados = listOf(
         colorIcono = Color(0xFFEEE3D0)
     ),
 
-    // Ciclo de Grado Básico: Informática y Comunicaciones.
+    // Representamos el ciclo de Formación Profesional Básica de Informática y Comunicaciones.
     Ciclo(
-        id = "fp_basica_informatica",
-        nivel = "GRADO BÁSICO",
+        id = "fp_basica_telecomunicaciones",
+        nivel = "FP Básica",
         nombre = "Informática y Comunicaciones",
-        icono = Icons.Default.MenuBook,
-        colorIcono = Color(0xFFE0E4ED)
+        icono = Icons.Default.Computer,
+        colorIcono = Color(0xFFDCE9E7)
     ),
 
     // Ciclo de Grado Superior: Desarrollo de Aplicaciones Web.
