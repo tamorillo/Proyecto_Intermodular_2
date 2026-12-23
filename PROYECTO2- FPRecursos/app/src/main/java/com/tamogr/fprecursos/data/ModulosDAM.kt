@@ -10,7 +10,7 @@ val modulosDAM = listOf(
         curso = 1,
         horas = 266,
         descripcion = "Aprendizaje de los fundamentos de programación y desarrollo de aplicaciones.",
-        numeroRecursos = 0
+        numeroRecursos = 2
     ),
 
     Modulo(
@@ -19,7 +19,7 @@ val modulosDAM = listOf(
         curso = 1,
         horas = 166,
         descripcion = "Diseño, creación y gestión de bases de datos.",
-        numeroRecursos = 0
+        numeroRecursos = 1
     ),
 
     Modulo(
@@ -37,7 +37,7 @@ val modulosDAM = listOf(
         curso = 1,
         horas = 166,
         descripcion = "Conocimiento de los sistemas operativos, equipos y redes informáticas.",
-        numeroRecursos = 0
+        numeroRecursos = 1
     ),
 
     Modulo(
